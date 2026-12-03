@@ -2,26 +2,46 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Menu Container</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petal Notes</title>
+
   <style>
-    /* The outer menu container */
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      position: relative;
+      overflow-x: hidden;
+      color: #fff;
+    }
+
+    /* Blurry flower background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -10px;
+      background: url("flower.jpg") center / cover no-repeat;
+      filter: blur(6px);
+      z-index: -1;
+    }
+
     .menu-container {
-      background-color: #c7677f;
+      background: #c7677f;
       padding: 12px 24px;
-      border-radius: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
 
     .logo {
-      color: #ffffff;
+      color: white;
       font-weight: bold;
-      font-size: 1.2rem;
+      font-size: 1.4rem;
       text-decoration: none;
     }
 
-    /* The list holding the menu items */
     .menu-list {
       list-style: none;
       margin: 0;
@@ -31,29 +51,418 @@
     }
 
     .menu-list a {
-      color: #ecf0f1;
+      color: white;
       text-decoration: none;
-      font-family: sans-serif;
       padding: 8px 12px;
       border-radius: 4px;
-      transition: background-color 0.2s;
     }
 
-    .menu-list a:hover {
-      background-color: #34495e;
+    .menu-list a:hover { background: #34495e; }
+
+    .hero {
+      text-align: center;
+      padding: 65px 20px 35px;
+      text-shadow: 2px 2px 5px #754052;
+    }
+
+    .hero h1 { font-size: 42px; margin-bottom: 12px; }
+    .hero p { font-size: 18px; }
+
+    .container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 25px;
+      padding: 30px 20px;
+    }
+
+    .feature-box {
+      background: rgba(199, 103, 127, 0.92);
+      width: 250px;
+      padding: 30px 20px;
+      border-radius: 15px;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 5px 15px rgba(0,0,0,.2);
+      border: 1px solid rgba(255,255,255,.4);
+    }
+
+    .feature-box:hover {
+      transform: translateY(-8px);
+      background: #a94e69;
+    }
+
+    .feature-box h2 { font-size: 21px; }
+    .feature-box p { color: #ffe8ee; }
+    .feature-box .emoji { font-size: 45px; }
+
+    .content-section, .shared-card {
+      display: none;
+      background: rgba(255, 240, 245, .97);
+      color: #813e55;
+      max-width: 620px;
+      margin: 30px auto;
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0,0,0,.2);
+    }
+
+    .content-section.active, .shared-card.active { display: block; }
+
+    textarea, select, input {
+      width: 90%;
+      padding: 12px;
+      margin: 10px 0;
+      border: 1px solid #d88ba0;
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    textarea { height: 120px; resize: vertical; }
+
+    .action-btn {
+      background: #c7677f;
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 8px 4px;
+      font-size: 15px;
+    }
+
+    .action-btn:hover { background: #963e59; }
+    .back-btn { background: #754052; }
+
+    .flower-preview { font-size: 75px; margin: 15px; }
+
+    .meaning-item {
+      background: #f9dce5;
+      padding: 12px;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+
+    .share-result {
+      display: none;
+      background: #f9dce5;
+      padding: 18px;
+      margin-top: 20px;
+      border-radius: 12px;
+    }
+
+    .share-result input { width: 100%; background: white; }
+
+    .shared-message {
+      background: #f9dce5;
+      padding: 25px;
+      border-radius: 12px;
+      margin: 20px 0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 18px;
+    }
+
+    .small-note { font-size: 13px; color: #92576b; }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: white;
+      text-shadow: 1px 1px 3px #754052;
+    }
+
+    @media (max-width: 600px) {
+      .menu-container { flex-direction: column; gap: 15px; }
+      .menu-list { gap: 3px; flex-wrap: wrap; justify-content: center; }
+      .hero h1 { font-size: 32px; }
+      .content-section, .shared-card { margin: 20px; padding: 22px; }
     }
   </style>
 </head>
-<body>
 
-  <nav class="menu-container" aria-label="Main Navigation">
-    <a href="#" class="logo">Petal Notes</a>
+<body>
+  <nav class="menu-container" id="mainNav">
+    <a href="#" class="logo" onclick="goHome(); return false;">🌸 Petal Notes</a>
     <ul class="menu-list">
-      <li><a href="#home">Home</a></li>
-      <li><a href="#Support">Support</a></li>
-      <li><a href="#Developers">Developers</a></li>
+      <li><a href="#" onclick="goHome(); return false;">Home</a></li>
+      <li><a href="#thoughts" onclick="showSection('thoughts')">Tell Your Thoughts</a></li>
+      <li><a href="#developers">Developers</a></li>
     </ul>
   </nav>
 
+  <main id="homePage">
+    <div class="hero">
+      <h1>Welcome to Petal Notes 🌷</h1>
+      <p>A little place where your thoughts bloom like flowers.</p>
+      <p>Express yourself, discover meanings, and choose your favorite flower.</p>
+    </div>
+
+    <div class="container">
+      <div class="feature-box" role="button" tabindex="0"
+           onclick="showSection('thoughts')"
+           onkeydown="if(event.key==='Enter'||event.key===' '){showSection('thoughts')}">
+        <div class="emoji">💌</div>
+        <h2>Tell Your Thoughts</h2>
+        <p>Write your feelings, stories, and share them with someone.</p>
+      </div>
+
+      <div class="feature-box" role="button" tabindex="0"
+           onclick="showSection('meaning')"
+           onkeydown="if(event.key==='Enter'||event.key===' '){showSection('meaning')}">
+        <div class="emoji">🌹</div>
+        <h2>Meaning of the Flower</h2>
+        <p>Discover the hidden messages behind flowers.</p>
+      </div>
+
+      <div class="feature-box" role="button" tabindex="0"
+           onclick="showSection('customize')"
+           onkeydown="if(event.key==='Enter'||event.key===' '){showSection('customize')}">
+        <div class="emoji">💐</div>
+        <h2>Pick a Flower</h2>
+        <p>Choose a flower that represents you.</p>
+      </div>
+    </div>
+
+    <section id="thoughts" class="content-section">
+      <h2>💌 Tell Your Thoughts</h2>
+      <p>Your feelings deserve a place to bloom.</p>
+
+      <input type="text" id="username" maxlength="60"
+             placeholder="Your name (optional)">
+      <textarea id="thought" maxlength="1500"
+                placeholder="Write your thoughts here..."></textarea>
+      <br>
+      <button class="action-btn" onclick="saveThought()">Create Shareable Link</button>
+
+      <div class="share-result" id="shareResult">
+        <h3>🌸 Your thought is ready to share!</h3>
+        <p>Copy this link or use the share button to send it to someone.</p>
+        <input type="text" id="shareLink" readonly aria-label="Shareable link">
+        <button class="action-btn" onclick="copyThoughtLink()">📋 Copy Link</button>
+        <button class="action-btn" onclick="shareThoughtLink()">💌 Share Thought</button>
+        <p id="shareStatus" aria-live="polite"></p>
+        <p class="small-note">
+          Anyone with this link can read the message. Do not include passwords
+          or sensitive private information.
+        </p>
+      </div>
+
+      <button class="action-btn back-btn" onclick="hideSections()">Back to Home</button>
+    </section>
+
+    <section id="meaning" class="content-section">
+      <h2>🌹 Meaning of the Flower</h2>
+      <p>Every flower carries a special message.</p>
+
+      <div class="meaning-item">🌹 <b>Rose</b><p>Love, passion, and romance.</p></div>
+      <div class="meaning-item">🌻 <b>Sunflower</b><p>Happiness, positivity, and loyalty.</p></div>
+      <div class="meaning-item">🌷 <b>Tulip</b><p>Perfect love and new beginnings.</p></div>
+      <div class="meaning-item">🌸 <b>Cherry Blossom</b><p>Beauty, renewal, and the fleeting nature of life.</p></div>
+      <div class="meaning-item">🪻 <b>Lavender</b><p>Peace, calmness, and devotion.</p></div>
+      <button class="action-btn back-btn" onclick="hideSections()">Back to Home</button>
+    </section>
+
+    <section id="customize" class="content-section">
+      <h2>💐 Pick a Flower</h2>
+      <p>Choose the flower that matches your personality.</p>
+
+      <select id="flowerSelect" onchange="changeFlower()">
+        <option value="🌹">Rose</option>
+        <option value="🌻">Sunflower</option>
+        <option value="🌷">Tulip</option>
+        <option value="🌸">Cherry Blossom</option>
+        <option value="🪻">Lavender</option>
+        <option value="🌼">Daisy</option>
+        <option value="🪷">Lotus</option>
+      </select>
+
+      <div class="flower-preview" id="flowerPreview">🌹</div>
+      <h3 id="flowerName">Rose</h3>
+      <input type="text" id="flowerMessage" maxlength="200"
+             placeholder="Write a message for your flower...">
+      <br>
+      <button class="action-btn" onclick="saveFlower()">Save My Flower</button>
+      <p id="flowerMessageResult" aria-live="polite"></p>
+      <button class="action-btn back-btn" onclick="hideSections()">Back to Home</button>
+    </section>
+  </main>
+
+  <!-- This card appears when a recipient opens a shared thought link. -->
+  <section class="shared-card" id="sharedCard">
+    <h1>🌸 A Thought for You</h1>
+    <p>Someone has a message they want you to read.</p>
+    <div class="shared-message" id="sharedMessage"></div>
+    <h3 id="sharedName"></h3>
+    <p>With love, from Petal Notes 💗</p>
+    <button class="action-btn" onclick="returnToPetalNotes()">Visit Petal Notes</button>
+  </section>
+
+  <footer id="developers">
+    <p>🌸 Petal Notes © 2026</p>
+    <p>Let your thoughts bloom.</p>
+  </footer>
+
+  <script>
+    function showSection(sectionId) {
+      hideSections();
+      const section = document.getElementById(sectionId);
+      if (section) {
+        section.classList.add("active");
+        section.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
+    function hideSections() {
+      document.querySelectorAll(".content-section").forEach(section => {
+        section.classList.remove("active");
+      });
+    }
+
+    function goHome() {
+      hideSections();
+      document.getElementById("homePage").style.display = "block";
+      document.getElementById("sharedCard").classList.remove("active");
+      document.getElementById("mainNav").style.display = "flex";
+      document.querySelector("footer").style.display = "block";
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function saveThought() {
+      const name = document.getElementById("username").value.trim();
+      const thought = document.getElementById("thought").value.trim();
+
+      if (!thought) {
+        alert("Please write your thoughts first! 💗");
+        return;
+      }
+
+      const messageData = {
+        name: name || "Someone special",
+        thought: thought
+      };
+
+      // The message is encoded into the URL. No database is used.
+      const encodedMessage = encodeURIComponent(JSON.stringify(messageData));
+      const shareableLink =
+        window.location.href.split("#")[0] + "#shared=" + encodedMessage;
+
+      document.getElementById("shareLink").value = shareableLink;
+      document.getElementById("shareResult").style.display = "block";
+      document.getElementById("shareStatus").textContent =
+        "Your shareable link has been created. 🌷";
+      document.getElementById("thoughtMessage").textContent =
+        "Your message is ready to share!";
+      document.getElementById("shareResult").scrollIntoView({
+        behavior: "smooth", block: "center"
+      });
+    }
+
+    async function copyThoughtLink() {
+      const linkInput = document.getElementById("shareLink");
+      const link = linkInput.value;
+
+      try {
+        await navigator.clipboard.writeText(link);
+        document.getElementById("shareStatus").textContent =
+          "Link copied! Send it to someone special. 💗";
+      } catch (error) {
+        linkInput.focus();
+        linkInput.select();
+        const copied = document.execCommand("copy");
+        document.getElementById("shareStatus").textContent = copied
+          ? "Link copied! Send it to someone special. 💗"
+          : "Select and copy the link manually.";
+      }
+    }
+
+    async function shareThoughtLink() {
+      const link = document.getElementById("shareLink").value;
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: "A Thought for You 🌸",
+            text: "Someone has a special message for you!",
+            url: link
+          });
+        } catch (error) {
+          if (error.name !== "AbortError") {
+            document.getElementById("shareStatus").textContent =
+              "Sharing was unavailable. Try copying the link instead.";
+          }
+        }
+      } else {
+        await copyThoughtLink();
+      }
+    }
+
+    function loadSharedThought() {
+      const hash = window.location.hash;
+
+      if (!hash.startsWith("#shared=")) return;
+
+      try {
+        const encoded = hash.slice("#shared=".length);
+        const data = JSON.parse(decodeURIComponent(encoded));
+
+        if (
+          !data ||
+          typeof data.thought !== "string" ||
+          typeof data.name !== "string" ||
+          data.thought.length > 1500 ||
+          data.name.length > 60
+        ) {
+          throw new Error("Invalid message");
+        }
+
+        document.getElementById("homePage").style.display = "none";
+        document.getElementById("mainNav").style.display = "none";
+        document.querySelector("footer").style.display = "none";
+
+        // textContent safely displays the sender's text without interpreting HTML.
+        document.getElementById("sharedMessage").textContent = data.thought;
+        document.getElementById("sharedName").textContent = "From: " + data.name;
+        document.getElementById("sharedCard").classList.add("active");
+        window.scrollTo(0, 0);
+      } catch (error) {
+        alert("This shared message is invalid or damaged.");
+        goHome();
+      }
+    }
+
+    function returnToPetalNotes() {
+      goHome();
+    }
+
+    function changeFlower() {
+      const select = document.getElementById("flowerSelect");
+      const emoji = select.value;
+      const name = select.options[select.selectedIndex].text;
+
+      document.getElementById("flowerPreview").textContent = emoji;
+      document.getElementById("flowerName").textContent = name;
+      document.getElementById("flowerMessageResult").textContent = "";
+    }
+
+    function saveFlower() {
+      const select = document.getElementById("flowerSelect");
+      const name = select.options[select.selectedIndex].text;
+      const emoji = select.value;
+      const message = document.getElementById("flowerMessage").value.trim();
+
+      const flower = { name, emoji, message };
+      localStorage.setItem("myPetalFlower", JSON.stringify(flower));
+
+      document.getElementById("flowerMessageResult").textContent =
+        "Your " + name + " has been saved! " + emoji;
+    }
+
+    window.addEventListener("DOMContentLoaded", loadSharedThought);
+    window.addEventListener("hashchange", loadSharedThought);
+  </script>
 </body>
 </html>
