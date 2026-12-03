@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Menu Container</title>
+  <style>
+    /* The outer menu container */
+    .menu-container {
+      background-color: #c7677f;
+      padding: 12px 24px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 1.2rem;
+      text-decoration: none;
+    }
+
+    /* The list holding the menu items */
+    .menu-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 20px;
+    }
+
+    .menu-list a {
+      color: #ecf0f1;
+      text-decoration: none;
+      font-family: sans-serif;
+      padding: 8px 12px;
+      border-radius: 4px;
+      transition: background-color 0.2s;
+    }
+
+    .menu-list a:hover {
+      background-color: #34495e;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="menu-container" aria-label="Main Navigation">
+    <a href="#" class="logo">Petal Notes</a>
+    <ul class="menu-list">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#Support">Support</a></li>
+      <li><a href="#Developers">Developers</a></li>
+    </ul>
+  </nav>
+
+</body>
+</html>
