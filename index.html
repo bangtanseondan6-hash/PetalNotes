@@ -17,7 +17,9 @@
   padding: 0;
 }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   min-height: 100vh;
@@ -75,7 +77,9 @@ body::before {
   display: block;
 }
 
-.menu-list a:hover { background: #963e59; }
+.menu-list a:hover {
+  background: #963e59;
+}
 
 /* HOMEPAGE */
 
@@ -95,8 +99,7 @@ body::before {
   margin: 8px;
 }
 
-/* FLOATING HOME MESSAGES */
-
+/* FLOATING MESSAGES ON THE HOME SCREEN */
 .home-floating-messages {
   position: relative;
   display: flex;
@@ -108,7 +111,6 @@ body::before {
   margin: 0 auto 12px;
   padding: 8px 20px 18px;
 }
-
 .home-floating-messages span {
   display: inline-block;
   padding: 10px 17px;
@@ -121,22 +123,11 @@ body::before {
   font-size: 21px;
   animation: homeMessageFloat 4s ease-in-out infinite;
 }
-
-.home-floating-messages span:nth-child(2n) {
-  animation-delay: .7s;
-}
-
-.home-floating-messages span:nth-child(3n) {
-  animation-delay: 1.4s;
-}
-
+.home-floating-messages span:nth-child(2n) { animation-delay: .7s; }
+.home-floating-messages span:nth-child(3n) { animation-delay: 1.4s; }
 @keyframes homeMessageFloat {
-  0%, 100% {
-    transform: translateY(0) rotate(-1deg);
-  }
-  50% {
-    transform: translateY(-11px) rotate(1deg);
-  }
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-11px) rotate(1deg); }
 }
 
 .container {
@@ -174,7 +165,9 @@ body::before {
   line-height: 1.5;
 }
 
-.feature-box .emoji { font-size: 45px; }
+.feature-box .emoji {
+  font-size: 45px;
+}
 
 /* CONTENT SECTIONS */
 
@@ -193,9 +186,13 @@ body::before {
 }
 
 .content-section.active,
-.shared-card.active { display: block; }
+.shared-card.active {
+  display: block;
+}
 
-textarea, select, input {
+textarea,
+select,
+input {
   width: 90%;
   padding: 12px;
   margin: 10px 0;
@@ -220,11 +217,15 @@ textarea {
   font-size: 15px;
 }
 
-.action-btn:hover { background: #963e59; }
+.action-btn:hover {
+  background: #963e59;
+}
 
-.back-btn { background: #754052; }
+.back-btn {
+  background: #754052;
+}
 
-/* SHAREABLE RESULTS */
+/* SHAREABLE THOUGHTS */
 
 .share-result {
   display: none;
@@ -269,7 +270,7 @@ textarea {
   margin: 10px 0;
 }
 
-/* SONGS */
+/* SEND THE SONG */
 
 .song-search {
   display: flex;
@@ -283,59 +284,13 @@ textarea {
   min-width: 0;
 }
 
-.song-card {
-  width: 320px;
-  flex-shrink: 0;
-  background: white;
-  color: #813e55;
-  border: 1px solid #f0d6df;
-  border-radius: 16px;
-  padding: 22px;
-  box-shadow: 0 4px 12px rgba(0,0,0,.08);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 18px;
-  transition: transform .2s ease;
-  text-align: left;
-}
-
-.song-card:hover { transform: translateY(-4px); }
-
-.recipient {
-  font-size: 13px;
-  color: #98717e;
-  margin-bottom: 12px;
-  font-weight: bold;
-}
-
-.recipient span { color: #813e55; }
-
-.message {
-  font-family: 'Caveat', cursive;
-  font-size: 26px;
-  line-height: 1.3;
-  color: #573040;
-  margin-bottom: 20px;
-}
-
-.song-placeholder {
-  background: #f9dce5;
-  padding: 13px;
-  border-radius: 10px;
-  font-size: 13px;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
-}
-
-.song-placeholder a {
-  color: #813e55;
-}
+/* INFINITE MARQUEE */
 
 .marquee-wrapper {
   width: 100%;
   overflow: hidden;
   padding: 16px 0;
+
   mask-image: linear-gradient(
     to right,
     transparent,
@@ -343,6 +298,7 @@ textarea {
     black 95%,
     transparent
   );
+
   -webkit-mask-image: linear-gradient(
     to right,
     transparent,
@@ -364,8 +320,73 @@ textarea {
 }
 
 @keyframes scrollLeft {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(calc(-50% - 12px)); }
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(calc(-50% - 12px));
+  }
+}
+
+/* SONG CARDS */
+
+.song-card {
+  width: 320px;
+  flex-shrink: 0;
+  background: white;
+  color: #813e55;
+  border: 1px solid #f0d6df;
+  border-radius: 16px;
+  padding: 22px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.08);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+
+  transition: transform .2s ease, box-shadow .2s ease;
+  text-align: left;
+}
+
+.song-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.12);
+}
+
+.recipient {
+  font-size: 13px;
+  color: #98717e;
+  margin-bottom: 12px;
+  font-weight: bold;
+}
+
+.recipient span {
+  color: #813e55;
+}
+
+.message {
+  font-family: 'Caveat', cursive;
+  font-size: 26px;
+  line-height: 1.3;
+  color: #573040;
+  margin-bottom: 20px;
+}
+
+.spotify-embed iframe {
+  border-radius: 12px;
+  width: 100%;
+  height: 80px;
+  border: none;
+}
+
+.song-placeholder {
+  background: #f9dce5;
+  padding: 13px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .empty-state {
@@ -374,92 +395,289 @@ textarea {
   padding: 20px;
 }
 
-/* ABOUT / DEVELOPERS */
+
+/* FLOWER CHOICE FLOATING NOTES + SHARE COMPOSERS */
+.flower-choice-box {
+  max-width: 520px; margin: 18px auto 8px; padding: 10px;
+  background: #f9dce5; border: 1px solid #edbdcc; border-radius: 14px;
+}
+.flower-choice-box select { width: 100%; margin: 0; background: white; }
+.floating-notes {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 10px;
+  max-width: 650px; margin: 14px auto 20px; min-height: 48px;
+}
+.floating-notes span {
+  display: inline-block; background: #f9dce5; color: #92576b;
+  border: 1px solid #efc5d1; border-radius: 999px; padding: 9px 14px;
+  font-family: 'Caveat', cursive; font-size: 20px;
+  animation: floatNote 3.5s ease-in-out infinite;
+}
+.floating-notes span:nth-child(2n) { animation-delay: .5s; }
+.floating-notes span:nth-child(3n) { animation-delay: 1s; }
+@keyframes floatNote { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.song-composer {
+  max-width: 650px; margin: 22px auto; padding: 18px;
+  background: #fff7fa; border: 1px solid #f0cbd7; border-radius: 14px;
+}
+.song-composer input, .song-composer textarea { width: 100%; margin: 7px 0; }
+.song-composer textarea { min-height: 95px; }
+#sharedExtra a { color: #963e59; font-weight: 700; overflow-wrap: anywhere; }
+#sharedExtra .shared-message { margin-top: 10px; }
+@media (prefers-reduced-motion: reduce) {
+  .floating-notes span, .home-floating-messages span { animation: none; }
+}
+
+
+
+/* HOME LOVE LETTERS — PETAL NOTES THEME */
+.home-letters-section {
+  width: 100%;
+  padding: 20px 0 34px;
+  margin: 4px auto 10px;
+  overflow: hidden;
+}
+.home-letters-heading {
+  text-align: center;
+  padding: 0 20px 18px;
+  color: #fff;
+  text-shadow: 2px 2px 5px #754052;
+}
+.home-letters-heading h2 {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  margin-bottom: 4px;
+}
+.home-letters-heading p {
+  color: #ffe8ee;
+  font-size: 15px;
+}
+.home-letters-marquee {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 100%;
+  overflow: hidden;
+  padding: 20px 0;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
+}
+.home-letter-row { display: flex; width: max-content; }
+.home-letter-track { display: flex; gap: 24px; padding-right: 24px; width: max-content; }
+.home-letter-track.left { animation: petalLettersLeft 55s linear infinite; }
+.home-letter-track.right { animation: petalLettersRight 55s linear infinite; }
+.home-letter-row:hover .home-letter-track { animation-play-state: paused; }
+@keyframes petalLettersLeft { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes petalLettersRight { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.home-letter-card {
+  --letter-tint: #fff;
+  position: relative;
+  width: 310px;
+  height: 232px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: visible;
+  border-radius: 15px;
+  border: 1px solid rgba(199,103,127,.25);
+  background: var(--letter-tint);
+  color: #813e55;
+  box-shadow: 0 10px 24px rgba(65,25,42,.18), 0 2px 0 rgba(255,255,255,.8) inset;
+  transform: rotate(var(--letter-tilt, 0deg));
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.home-letter-card:hover {
+  transform: rotate(0deg) translateY(-7px) scale(1.025);
+  box-shadow: 0 17px 32px rgba(65,25,42,.25);
+}
+.home-letter-card::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -11px;
+  left: 50%;
+  width: 88px;
+  height: 22px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: repeating-linear-gradient(45deg, rgba(255,255,255,.78) 0 6px, rgba(248,190,207,.45) 6px 12px);
+  border: 1px solid rgba(199,103,127,.18);
+  box-shadow: 0 2px 4px rgba(65,25,42,.10);
+}
+.home-letter-top { padding: 22px 20px 7px; }
+.home-letter-to {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(255,255,255,.86);
+  color: #88445b;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px dashed rgba(136,68,91,.35);
+  margin-bottom: 9px;
+}
+.home-letter-message {
+  height: 87px;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  font-family: 'Caveat', cursive;
+  font-size: 23px;
+  line-height: 29px;
+  color: #573040;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 28px, rgba(129,62,85,.12) 28px 29px);
+  overflow-wrap: anywhere;
+}
+.home-letter-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px 9px;
+  background: rgba(255,255,255,.68);
+  border-top: 1px dashed rgba(129,62,85,.2);
+  border-radius: 0 0 14px 14px;
+}
+.home-letter-info { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.home-letter-flower {
+  width: 44px;
+  height: 51px;
+  margin-top: -19px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 2px rgba(0,0,0,.15));
+  transform-origin: 50% 100%;
+  animation: petalLetterSway 3.5s ease-in-out infinite;
+}
+.home-letter-card:nth-child(even) .home-letter-flower { animation-delay: -1.7s; }
+@keyframes petalLetterSway { 0%,100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+.home-letter-meta { min-width: 0; }
+.home-letter-title {
+  color: #813e55;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.home-letter-flower-name {
+  color: #98717e;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.home-letter-seal {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #e99aad, #a94e69);
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  box-shadow: 0 2px 0 #754052, 0 4px 6px rgba(0,0,0,.16);
+  transition: transform .3s;
+}
+.home-letter-card:hover .home-letter-seal { transform: scale(1.18) rotate(12deg); }
+@media (max-width: 650px) {
+  .home-letter-track { gap: 17px; }
+  .home-letter-card { width: min(310px, 82vw); }
+  .home-letters-marquee { gap: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-letter-track, .home-letter-flower { animation: none !important; }
+}
+
+/* ABOUT SECTION + FOOTER */
 
 footer {
   text-align: center;
-  padding: 45px 20px;
+  padding: 30px 20px;
   color: white;
   text-shadow: 1px 1px 3px #754052;
 }
 
-.developers-container {
-  max-width: 1000px;
-  margin: 0 auto 30px;
-}
-
-.developers-container h2 {
-  font-family: 'Caveat', cursive;
-  font-size: clamp(32px, 5vw, 44px);
-  color: #ffd0dd;
-  margin-bottom: 12px;
-}
-
-.developers-intro {
-  max-width: 650px;
+.about-section {
+  max-width: 900px;
   margin: 0 auto 28px;
-  line-height: 1.7;
-  color: #ffeaf0;
-  text-shadow: 1px 1px 3px #754052;
-}
-
-.developer-cards {
-  display: flex;
-  justify-content: center;
-  align-items: stretch;
-  flex-wrap: wrap;
-  gap: 18px;
-}
-
-.developer-card {
-  width: 260px;
-  padding: 25px 18px;
+  padding: 28px 22px;
+  border: 1px solid rgba(255,255,255,.45);
   border-radius: 18px;
-  background: rgba(199,103,127,.40);
-  border: 1px solid rgba(255,255,255,.55);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 5px 15px rgba(0,0,0,.15);
-  transition: transform .3s ease, background .3s ease;
+  background: rgba(199,103,127,.88);
+  box-shadow: 0 8px 24px rgba(65,25,42,.2);
 }
 
-.developer-card:hover {
-  transform: translateY(-7px);
-  background: rgba(169,78,105,.75);
-}
-
-.developer-icon {
-  font-size: 40px;
-  margin-bottom: 12px;
-}
-
-.developer-card h3 {
-  font-size: 18px;
-  line-height: 1.4;
-  color: #fff0f5;
+.about-section h2 {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(2rem, 4vw, 2.6rem);
   margin-bottom: 8px;
 }
 
+.about-description {
+  max-width: 650px;
+  margin: 0 auto 24px;
+  color: #ffe8ee;
+  line-height: 1.7;
+}
+
+.about-section h3 {
+  margin-bottom: 16px;
+  font-size: 1.15rem;
+}
+
+.developer-list {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.developer-card {
+  flex: 1 1 220px;
+  max-width: 260px;
+  padding: 20px 14px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 14px;
+  background: rgba(255,240,245,.96);
+  color: #813e55;
+  text-shadow: none;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.developer-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(65,25,42,.18);
+}
+
+.developer-avatar {
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.developer-card h4 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
 .developer-card p {
-  color: #ffe1e9;
-  font-size: 14px;
+  color: #98717e;
+  font-size: 13px;
 }
 
-.developers-message {
-  font-family: 'Caveat', cursive;
-  font-size: 25px;
-  color: #ffd0dd;
-  margin-top: 30px;
-}
-
-.footer-credit {
-  line-height: 1.8;
-  font-size: 14px;
+@media (max-width: 650px) {
+  .about-section { padding: 23px 15px; }
+  .developer-card { max-width: 100%; }
 }
 
 /* RESPONSIVE */
 
 @media (max-width: 650px) {
-  .menu-container { flex-direction: column; }
+  .menu-container {
+    flex-direction: column;
+  }
 
   .menu-list {
     justify-content: center;
@@ -471,27 +689,31 @@ footer {
     font-size: 13px;
   }
 
-  .content-section, .shared-card {
+  .content-section,
+  .shared-card {
     margin: 20px auto;
     padding: 22px;
   }
 
-  .song-search { flex-direction: column; }
+  .song-search {
+    flex-direction: column;
+  }
 
-  .marquee-track { gap: 16px; }
+  .marquee-track {
+    gap: 16px;
+  }
 
-  .song-card { width: min(320px, 82vw); }
-
-  .developer-card {
-    width: min(100%, 320px);
+  .song-card {
+    width: min(320px, 82vw);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
 
-  .marquee-track,
-  .home-floating-messages span {
+  .marquee-track {
     animation: none;
   }
 }
@@ -500,7 +722,10 @@ footer {
 
 <body>
 
+<!-- NAVIGATION -->
+
 <nav class="menu-container" id="mainNav">
+
   <a href="#" class="logo" onclick="goHome(); return false;">
     🌸 Petal Notes
   </a>
@@ -511,13 +736,14 @@ footer {
     <li><a href="#" onclick="showSection('songs'); return false;">Pick a Song</a></li>
     <li><a href="#" onclick="showSection('meaning'); return false;">Flower Meanings</a></li>
     <li><a href="#" onclick="showSection('customize'); return false;">Pick a Flower</a></li>
-    <li><a href="#developers" onclick="showAbout(); return false;">About</a></li>
+    <li><a href="#developers">About</a></li>
   </ul>
+
 </nav>
 
-<main id="homePage">
+<!-- HOMEPAGE -->
 
-  <!-- HOMEPAGE -->
+<main id="homePage">
 
   <header class="hero">
     <h1>Welcome to Petal Notes 🌷</h1>
@@ -525,17 +751,27 @@ footer {
     <p>Express yourself, discover meanings, and let music speak.</p>
   </header>
 
-  <!-- FLOATING MESSAGES UNDER WELCOME TEXT -->
-
-  <div class="home-floating-messages">
-    <span>🌷 Bloom at your own pace</span>
-    <span>💗 You are loved</span>
-    <span>🌸 Let your heart bloom</span>
-    <span>✨ Little things matter</span>
-    <span>🌱 Keep growing, beautiful soul</span>
+  <div class="home-floating-messages" aria-label="Floating inspirational messages">
+    <span>Bloom at your own pace 🌷</span>
+    <span>You are loved 💗</span>
+    <span>Let your heart bloom 🌸</span>
+    <span>Little things matter ✨</span>
+    <span>Keep growing, beautiful soul 🌱</span>
   </div>
 
-  <!-- CHOICES -->
+
+
+  <!-- LOVE LETTERS DISPLAY ON THE MAIN SCREEN -->
+  <section class="home-letters-section" aria-label="Love letters">
+    <div class="home-letters-heading">
+      <h2>💌 Love Letters</h2>
+      <p>Little words, big feelings — let every message bloom. 🌷</p>
+    </div>
+    <div class="home-letters-marquee">
+      <div class="home-letter-row"><div class="home-letter-track left" id="homeLettersRow1"></div></div>
+      <div class="home-letter-row"><div class="home-letter-track right" id="homeLettersRow2"></div></div>
+    </div>
+  </section>
 
   <div class="container">
 
@@ -548,7 +784,7 @@ footer {
     <div class="feature-box" onclick="showSection('songs')">
       <div class="emoji">🎵</div>
       <h2>Pick a Song</h2>
-      <p>Find a song that says what your heart cannot.</p>
+      <p>Choose a song, add a message, and share it with someone.</p>
     </div>
 
     <div class="feature-box" onclick="showSection('meaning')">
@@ -568,14 +804,22 @@ footer {
   <!-- YOUR THOUGHTS -->
 
   <section id="thoughts" class="content-section">
+
     <h2>💌 Tell Your Thoughts</h2>
     <p>Your feelings deserve a place to bloom.</p>
 
-    <input type="text" id="username" maxlength="60"
-      placeholder="Your name (optional)">
+    <input
+      type="text"
+      id="username"
+      maxlength="60"
+      placeholder="Your name (optional)"
+    >
 
-    <textarea id="thought" maxlength="1500"
-      placeholder="Write your thoughts here..."></textarea>
+    <textarea
+      id="thought"
+      maxlength="1500"
+      placeholder="Write your thoughts here..."
+    ></textarea>
 
     <br>
 
@@ -584,16 +828,17 @@ footer {
     </button>
 
     <div class="share-result" id="shareResult">
+
       <h3>🌸 Your thought is ready to share!</h3>
       <p>Copy this link or use the share button to send it to someone.</p>
 
       <input type="text" id="shareLink" readonly>
 
-      <button class="action-btn" onclick="copyLink('shareLink','shareStatus')">
+      <button class="action-btn" onclick="copyThoughtLink()">
         📋 Copy Link
       </button>
 
-      <button class="action-btn" onclick="shareLink('shareLink','shareStatus','A Thought for You 🌸')">
+      <button class="action-btn" onclick="shareThoughtLink()">
         💌 Share Thought
       </button>
 
@@ -603,11 +848,13 @@ footer {
         Anyone with this link can read the message.
         Do not include passwords or sensitive private information.
       </p>
+
     </div>
 
     <button class="action-btn back-btn" onclick="hideSections()">
       Back to Home
     </button>
+
   </section>
 
   <!-- PICK A SONG -->
@@ -615,60 +862,180 @@ footer {
   <section id="songs" class="content-section">
 
     <h2>🎵 Pick a Song</h2>
-    <p>Choose a song and dedicate it to someone special.</p>
+    <p>Choose a song that says what your heart cannot, then send it with a personal message.</p>
 
-    <input type="text" id="songSender"
-      placeholder="Your name (optional)">
-
-    <input type="text" id="songRecipient"
-      placeholder="Who is this song for?">
-
-    <input type="text" id="songTitle"
-      placeholder="Song title and artist">
-
-    <input type="url" id="songURL"
-      placeholder="Paste Spotify, YouTube, or music link">
-
-    <textarea id="songMessage"
-      maxlength="1000"
-      placeholder="Write a special message for this song..."></textarea>
-
-    <br>
-
-    <button class="action-btn" onclick="createSongLink()">
-      🎶 Create Song Link
-    </button>
-
-    <div class="share-result" id="songShareResult">
-      <h3>🎧 Your song dedication is ready!</h3>
-      <input id="songShareLink" readonly>
-
-      <button class="action-btn"
-        onclick="copyLink('songShareLink','songShareStatus')">
-        📋 Copy Link
-      </button>
-
-      <button class="action-btn"
-        onclick="shareLink('songShareLink','songShareStatus','A Song for You 🎵')">
-        💗 Share Song
-      </button>
-
-      <p id="songShareStatus" aria-live="polite"></p>
+    <div class="song-composer">
+      <input type="text" id="songSender" maxlength="60" placeholder="Your name (optional)">
+      <input type="text" id="songRecipient" maxlength="60" placeholder="Who is this song for?">
+      <input type="text" id="songTitle" maxlength="120" placeholder="Song title and artist">
+      <input type="url" id="songUrl" placeholder="Paste a song link (Spotify, YouTube, etc.)">
+      <textarea id="songMessage" maxlength="500" placeholder="Write a little message to go with your song..."></textarea>
+      <button class="action-btn" onclick="createSongLink()">Create Song Shareable Link</button>
+      <div class="share-result" id="songShareResult">
+        <h3>🎶 Your song note is ready!</h3>
+        <input type="text" id="songShareLink" readonly>
+        <button class="action-btn" onclick="copyShareLink('songShareLink','songShareStatus')">📋 Copy Link</button>
+        <button class="action-btn" onclick="shareShareLink('songShareLink','songShareStatus','A Song for You 🎵')">💌 Share Song</button>
+        <p id="songShareStatus" aria-live="polite"></p>
+      </div>
     </div>
 
-    <div class="meaning-item">
-      <h3>💌 Song Inspirations</h3>
-      <p>Every song has a story. Choose one that reminds you of someone.</p>
+    <div class="song-search">
+
+      <input
+        type="search"
+        id="songSearch"
+        placeholder="Search a name (e.g. Alex)..."
+        oninput="filterSongs()"
+        aria-label="Search song recipient"
+      >
+
+      <button class="action-btn" onclick="filterSongs()">
+        Search
+      </button>
+
     </div>
+
+    <div class="marquee-wrapper">
+
+      <div class="marquee-track" id="marqueeTrack">
+
+        <!-- ORIGINAL SONG CARDS -->
+
+        <div class="song-card" data-recipient="alex">
+
+          <div>
+            <div class="recipient">TO: <span>Alex</span></div>
+
+            <p class="message">
+              "Every time this comes on the radio,
+              I still think about that late-night drive home."
+            </p>
+          </div>
+
+          <div class="spotify-embed">
+            <div class="song-placeholder">
+              🎧 Add Alex's Spotify track here.
+              Replace this box with your Spotify embed iframe.
+            </div>
+          </div>
+
+        </div>
+
+        <div class="song-card" data-recipient="sam">
+
+          <div>
+            <div class="recipient">TO: <span>Sam</span></div>
+
+            <p class="message">
+              "I never got to say goodbye properly,
+              so I'm leaving this song here for you."
+            </p>
+          </div>
+
+          <div class="spotify-embed">
+            <div class="song-placeholder">
+              🎧 Add Sam's Spotify track here.
+              Replace this box with your Spotify embed iframe.
+            </div>
+          </div>
+
+        </div>
+
+        <div class="song-card" data-recipient="mia">
+
+          <div>
+            <div class="recipient">TO: <span>Mia</span></div>
+
+            <p class="message">
+              "You showed me this song during our senior year
+              and it's been my favorite ever since."
+            </p>
+          </div>
+
+          <div class="spotify-embed">
+            <div class="song-placeholder">
+              🎧 Add Mia's Spotify track here.
+              Replace this box with your Spotify embed iframe.
+            </div>
+          </div>
+
+        </div>
+
+        <!-- DUPLICATE CARDS FOR INFINITE LOOP -->
+
+        <div class="song-card" aria-hidden="true">
+
+          <div>
+            <div class="recipient">TO: <span>Alex</span></div>
+
+            <p class="message">
+              "Every time this comes on the radio,
+              I still think about that late-night drive home."
+            </p>
+          </div>
+
+          <div class="spotify-embed">
+            <div class="song-placeholder">🎧 Alex's Spotify track</div>
+          </div>
+
+        </div>
+
+        <div class="song-card" aria-hidden="true">
+
+          <div>
+            <div class="recipient">TO: <span>Sam</span></div>
+
+            <p class="message">
+              "I never got to say goodbye properly,
+              so I'm leaving this song here for you."
+            </p>
+          </div>
+
+          <div class="spotify-embed">
+            <div class="song-placeholder">🎧 Sam's Spotify track</div>
+          </div>
+
+        </div>
+
+        <div class="song-card" aria-hidden="true">
+
+          <div>
+            <div class="recipient">TO: <span>Mia</span></div>
+
+            <p class="message">
+              "You showed me this song during our senior year
+              and it's been my favorite ever since."
+            </p>
+          </div>
+
+          <div class="spotify-embed">
+            <div class="song-placeholder">🎧 Mia's Spotify track</div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <p class="empty-state" id="noSongs">
+      No song messages found for that name.
+    </p>
+
+    <p class="small-note">
+      Hover over the song cards to pause the moving feed.
+    </p>
 
     <button class="action-btn back-btn" onclick="hideSections()">
       Back to Home
     </button>
+
   </section>
 
   <!-- FLOWER MEANINGS -->
 
   <section id="meaning" class="content-section">
+
     <h2>🌹 Meaning of the Flower</h2>
     <p>Every flower carries a special message.</p>
 
@@ -700,6 +1067,7 @@ footer {
     <button class="action-btn back-btn" onclick="hideSections()">
       Back to Home
     </button>
+
   </section>
 
   <!-- PICK A FLOWER -->
@@ -707,7 +1075,8 @@ footer {
   <section id="customize" class="content-section">
 
     <h2>💐 Pick a Flower</h2>
-    <p>Choose the flower that matches your personality.</p>
+    <p>Choose the flower that matches your personality and send it with a message.</p>
+    <div class="flower-choice-box">
 
     <select id="flowerSelect" onchange="changeFlower()">
       <option value="🌹">Rose</option>
@@ -718,44 +1087,42 @@ footer {
       <option value="🌼">Daisy</option>
       <option value="🪷">Lotus</option>
     </select>
+    </div>
+
+    <div class="floating-notes" aria-label="Floating flower messages">
+      <span>Bloom with love 💗</span><span>You are precious 🌷</span>
+      <span>Keep growing 🌱</span><span>Choose kindness 🌸</span>
+      <span>You are enough ✨</span>
+    </div>
 
     <div class="flower-preview" id="flowerPreview">🌹</div>
 
     <h3 id="flowerName">Rose</h3>
 
-    <input type="text" id="flowerSender"
-      placeholder="Your name (optional)">
-
-    <input type="text" id="flowerRecipient"
-      placeholder="Who will receive this flower?">
-
-    <input type="text" id="flowerMessage"
+    <input
+      type="text"
+      id="flowerMessage"
       maxlength="200"
-      placeholder="Write a message for your flower...">
+      placeholder="Write a message for your flower..."
+    >
 
     <br>
 
     <button class="action-btn" onclick="saveFlower()">
-      🌸 Create Flower Link
+      Save My Flower
     </button>
-
+    <button class="action-btn" onclick="createFlowerLink()">
+      Create Flower Shareable Link
+    </button>
     <div class="share-result" id="flowerShareResult">
-      <h3>💐 Your flower is ready to share!</h3>
-
+      <h3>💐 Your flower message is ready!</h3>
       <input type="text" id="flowerShareLink" readonly>
-
-      <button class="action-btn"
-        onclick="copyLink('flowerShareLink','flowerShareStatus')">
-        📋 Copy Link
-      </button>
-
-      <button class="action-btn"
-        onclick="shareLink('flowerShareLink','flowerShareStatus','A Flower for You 🌷')">
-        💗 Share Flower
-      </button>
-
+      <button class="action-btn" onclick="copyShareLink('flowerShareLink','flowerShareStatus')">📋 Copy Link</button>
+      <button class="action-btn" onclick="shareShareLink('flowerShareLink','flowerShareStatus','A Flower for You 💐')">💌 Share Flower</button>
       <p id="flowerShareStatus" aria-live="polite"></p>
     </div>
+
+    <p id="flowerMessageResult" aria-live="polite"></p>
 
     <button class="action-btn back-btn" onclick="hideSections()">
       Back to Home
@@ -765,24 +1132,15 @@ footer {
 
 </main>
 
-<!-- SHARED MESSAGE PAGE -->
+<!-- SHARED THOUGHT PAGE -->
 
 <section class="shared-card" id="sharedCard">
 
-  <h1 id="sharedTitle">🌸 A Thought for You</h1>
-
-  <p id="sharedSubtitle">Someone has a message they want you to read.</p>
-
-  <div class="flower-preview" id="sharedFlower"></div>
-
-  <h2 id="sharedItemTitle"></h2>
-
+  <h1 id="sharedTitle">🌸 A Little Note for You</h1>
+  <p id="sharedIntro">Someone has something special to share with you.</p>
   <div class="shared-message" id="sharedMessage"></div>
-
-  <div id="sharedSongLink"></div>
-
+  <div id="sharedExtra"></div>
   <h3 id="sharedName"></h3>
-
   <p>With love, from Petal Notes 💗</p>
 
   <button class="action-btn" onclick="returnToPetalNotes()">
@@ -791,53 +1149,38 @@ footer {
 
 </section>
 
-<!-- ABOUT / DEVELOPERS -->
+<!-- FOOTER -->
 
 <footer id="developers">
-
-  <div class="developers-container">
-
-    <h2>🌸 Meet the Developers</h2>
-
-    <p class="developers-intro">
-      Petal Notes was created with creativity, passion, and the goal
-      of making meaningful connections through flowers, thoughts,
-      and music.
+  <section class="about-section" aria-labelledby="aboutTitle">
+    <h2 id="aboutTitle">🌸 About Petal Notes</h2>
+    <p class="about-description">
+      Petal Notes is a little space where thoughts, flowers, and music come together.
+      Share your feelings, send a song, and let every message bloom. 💗
     </p>
 
-    <div class="developer-cards">
-
+    <h3>Meet the Developers</h3>
+    <div class="developer-list">
       <div class="developer-card">
-        <div class="developer-icon">💻</div>
-        <h3>Roberto B. Escartin III</h3>
-        <p>Coder & Developer</p>
+        <div class="developer-avatar">🌷</div>
+        <h4>Roberto B. Escartin III</h4>
+        <p>Coder &amp; Developer</p>
       </div>
-
       <div class="developer-card">
-        <div class="developer-icon">💻</div>
-        <h3>Sean Hibaya Longos</h3>
-        <p>Coder & Developer</p>
+        <div class="developer-avatar">🌸</div>
+        <h4>Sean Hibaya Longos</h4>
+        <p>Coder &amp; Developer</p>
       </div>
-
       <div class="developer-card">
-        <div class="developer-icon">💻</div>
-        <h3>Bea Bustamante</h3>
-        <p>Coder & Developer</p>
+        <div class="developer-avatar">🌼</div>
+        <h4>Bea Bustamante</h4>
+        <p>Coder &amp; Developer</p>
       </div>
-
     </div>
+  </section>
 
-    <p class="developers-message">
-      "Every line of code brings a little more beauty to the world." 🌷
-    </p>
-
-  </div>
-
-  <div class="footer-credit">
-    <p>🌸 Petal Notes © 2026</p>
-    <p>Let your thoughts bloom, and let music speak. 💗</p>
-  </div>
-
+  <p>🌸 Petal Notes © 2026</p>
+  <p>Let your thoughts bloom, and let music speak. 💗</p>
 </footer>
 
 <script>
@@ -845,17 +1188,17 @@ footer {
 /* NAVIGATION */
 
 function showSection(sectionId) {
+
   hideSections(false);
 
   document.getElementById("homePage").style.display = "block";
   document.getElementById("sharedCard").classList.remove("active");
-  document.getElementById("mainNav").style.display = "flex";
-  document.querySelector("footer").style.display = "block";
 
   const section = document.getElementById(sectionId);
 
   if (section) {
     section.classList.add("active");
+
     section.scrollIntoView({
       behavior: "smooth",
       block: "center"
@@ -864,30 +1207,21 @@ function showSection(sectionId) {
 }
 
 function hideSections(scroll = true) {
+
   document.querySelectorAll(".content-section").forEach(section => {
     section.classList.remove("active");
   });
 
   if (scroll) {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
   }
-}
-
-function showAbout() {
-  hideSections(false);
-
-  document.getElementById("homePage").style.display = "block";
-  document.getElementById("sharedCard").classList.remove("active");
-  document.getElementById("mainNav").style.display = "flex";
-  document.querySelector("footer").style.display = "block";
-
-  document.getElementById("developers").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
-  });
 }
 
 function goHome() {
+
   hideSections(false);
 
   document.getElementById("homePage").style.display = "block";
@@ -895,67 +1229,20 @@ function goHome() {
   document.getElementById("mainNav").style.display = "flex";
   document.querySelector("footer").style.display = "block";
 
-  if (location.hash.startsWith("#shared=")) {
+  if (["#shared=", "#flower=", "#song="].some(prefix => location.hash.startsWith(prefix))) {
     history.replaceState(null, "", location.pathname + location.search);
   }
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-/* GENERAL SHARE FUNCTIONS */
-
-function makeShareURL(type, data) {
-  return location.href.split("#")[0] +
-    "#shared=" +
-    encodeURIComponent(JSON.stringify({
-      type: type,
-      ...data
-    }));
-}
-
-async function copyLink(inputId, statusId) {
-  const field = document.getElementById(inputId);
-  const status = document.getElementById(statusId);
-
-  try {
-    await navigator.clipboard.writeText(field.value);
-    status.textContent = "Link copied! Send it to someone special. 💗";
-  } catch (error) {
-    field.focus();
-    field.select();
-
-    const copied = document.execCommand("copy");
-
-    status.textContent = copied
-      ? "Link copied! 💗"
-      : "Please select and copy the link manually.";
-  }
-}
-
-async function shareLink(inputId, statusId, title) {
-  const link = document.getElementById(inputId).value;
-
-  if (navigator.share) {
-    try {
-      await navigator.share({
-        title: title,
-        text: "A little message from Petal Notes 💗",
-        url: link
-      });
-    } catch (error) {
-      if (error.name !== "AbortError") {
-        document.getElementById(statusId).textContent =
-          "Sharing unavailable. Please copy the link instead.";
-      }
-    }
-  } else {
-    await copyLink(inputId, statusId);
-  }
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 }
 
 /* SHARE THOUGHT */
 
 function saveThought() {
+
   const name = document.getElementById("username").value.trim();
   const thought = document.getElementById("thought").value.trim();
 
@@ -964,189 +1251,148 @@ function saveThought() {
     return;
   }
 
-  const link = makeShareURL("thought", {
+  const data = {
     name: name || "Someone special",
     thought: thought
-  });
+  };
+
+  const link =
+    location.href.split("#")[0] +
+    "#shared=" +
+    encodeURIComponent(JSON.stringify(data));
 
   document.getElementById("shareLink").value = link;
   document.getElementById("shareResult").style.display = "block";
+
   document.getElementById("shareStatus").textContent =
     "Your shareable link has been created. 🌷";
-}
 
-/* PICK A SONG */
-
-function createSongLink() {
-  const sender = document.getElementById("songSender").value.trim();
-  const recipient = document.getElementById("songRecipient").value.trim();
-  const title = document.getElementById("songTitle").value.trim();
-  const url = document.getElementById("songURL").value.trim();
-  const message = document.getElementById("songMessage").value.trim();
-
-  if (!title || !message) {
-    alert("Please enter a song title and a message. 🎵");
-    return;
-  }
-
-  if (url) {
-    try {
-      const parsed = new URL(url);
-
-      if (!["http:", "https:"].includes(parsed.protocol)) {
-        throw new Error("Invalid URL");
-      }
-    } catch (error) {
-      alert("Please enter a valid song link.");
-      return;
-    }
-  }
-
-  const link = makeShareURL("song", {
-    sender: sender || "Someone special",
-    recipient: recipient || "You",
-    title: title,
-    url: url,
-    message: message
+  document.getElementById("shareResult").scrollIntoView({
+    behavior: "smooth",
+    block: "center"
   });
-
-  document.getElementById("songShareLink").value = link;
-  document.getElementById("songShareResult").style.display = "block";
-  document.getElementById("songShareStatus").textContent =
-    "Your song dedication is ready! 🎧";
 }
 
-/* PICK A FLOWER */
+/* COPY LINK */
 
-function changeFlower() {
-  const select = document.getElementById("flowerSelect");
-  const emoji = select.value;
-  const name = select.options[select.selectedIndex].text;
+async function copyThoughtLink() {
 
-  document.getElementById("flowerPreview").textContent = emoji;
-  document.getElementById("flowerName").textContent = name;
-
-  document.getElementById("flowerShareResult").style.display = "none";
-}
-
-function saveFlower() {
-  const select = document.getElementById("flowerSelect");
-
-  const sender = document.getElementById("flowerSender").value.trim();
-  const recipient = document.getElementById("flowerRecipient").value.trim();
-  const message = document.getElementById("flowerMessage").value.trim();
-
-  const data = {
-    sender: sender || "Someone special",
-    recipient: recipient || "You",
-    name: select.options[select.selectedIndex].text,
-    emoji: select.value,
-    message: message || "A little flower just for you. 💗"
-  };
-
-  const link = makeShareURL("flower", data);
-
-  document.getElementById("flowerShareLink").value = link;
-  document.getElementById("flowerShareResult").style.display = "block";
-  document.getElementById("flowerShareStatus").textContent =
-    "Your flower dedication is ready! 🌷";
-}
-
-/* LOAD SHARED CONTENT */
-
-function loadSharedContent() {
-  if (!location.hash.startsWith("#shared=")) return;
+  const field = document.getElementById("shareLink");
 
   try {
-    const encoded = location.hash.slice("#shared=".length);
-    const data = JSON.parse(decodeURIComponent(encoded));
 
-    if (!data || typeof data !== "object") {
-      throw new Error("Invalid message");
+    await navigator.clipboard.writeText(field.value);
+
+    document.getElementById("shareStatus").textContent =
+      "Link copied! Send it to someone special. 💗";
+
+  } catch (error) {
+
+    field.focus();
+    field.select();
+
+    const copied = document.execCommand("copy");
+
+    document.getElementById("shareStatus").textContent =
+      copied
+        ? "Link copied! Send it to someone special. 💗"
+        : "Select and copy the link manually.";
+  }
+}
+
+/* SHARE LINK */
+
+async function shareThoughtLink() {
+
+  const link = document.getElementById("shareLink").value;
+
+  if (navigator.share) {
+
+    try {
+
+      await navigator.share({
+        title: "A Thought for You 🌸",
+        text: "Someone has a special message for you!",
+        url: link
+      });
+
+    } catch (error) {
+
+      if (error.name !== "AbortError") {
+        document.getElementById("shareStatus").textContent =
+          "Sharing was unavailable. Try copying the link instead.";
+      }
     }
+
+  } else {
+
+    await copyThoughtLink();
+
+  }
+}
+
+/* LOAD ANY SHARED PETAL NOTES ITEM */
+function loadSharedThought() {
+  const prefixes = ["#shared=", "#flower=", "#song="];
+  const prefix = prefixes.find(item => location.hash.startsWith(item));
+  if (!prefix) return;
+
+  try {
+    const data = JSON.parse(decodeURIComponent(location.hash.slice(prefix.length)));
+    if (!data || typeof data !== "object") throw new Error("Invalid share");
 
     document.getElementById("homePage").style.display = "none";
     document.getElementById("mainNav").style.display = "none";
     document.querySelector("footer").style.display = "none";
 
-    const card = document.getElementById("sharedCard");
     const title = document.getElementById("sharedTitle");
-    const subtitle = document.getElementById("sharedSubtitle");
+    const intro = document.getElementById("sharedIntro");
     const message = document.getElementById("sharedMessage");
-    const name = document.getElementById("sharedName");
-    const flower = document.getElementById("sharedFlower");
-    const itemTitle = document.getElementById("sharedItemTitle");
-    const songLink = document.getElementById("sharedSongLink");
+    const extra = document.getElementById("sharedExtra");
+    const sender = document.getElementById("sharedName");
+    extra.innerHTML = "";
 
-    flower.textContent = "";
-    itemTitle.textContent = "";
-    songLink.replaceChildren();
-
-    if (data.type === "thought") {
-      if (typeof data.thought !== "string" ||
-          data.thought.length > 1500) {
-        throw new Error("Invalid thought");
-      }
-
-      title.textContent = "🌸 A Thought for You";
-      subtitle.textContent = "Someone has a message they want you to read.";
-      message.textContent = data.thought;
-      name.textContent = "From: " + data.name;
-
-    } else if (data.type === "flower") {
-      if (typeof data.emoji !== "string" ||
-          typeof data.name !== "string" ||
-          typeof data.message !== "string") {
-        throw new Error("Invalid flower");
-      }
-
-      title.textContent = "💐 A Flower for You";
-      subtitle.textContent = "Someone picked a special flower just for you.";
+    if (prefix === "#flower=") {
+      if (typeof data.name !== "string" || typeof data.emoji !== "string") throw new Error("Invalid flower");
+      title.textContent = data.emoji + " A Flower for You";
+      intro.textContent = "Someone picked this flower especially to share with you.";
+      message.textContent = data.message || "A little flower, just for you. 💗";
+      const flower = document.createElement("div");
+      flower.className = "flower-preview";
       flower.textContent = data.emoji;
-      itemTitle.textContent = data.name;
-      message.textContent = data.message;
-      name.textContent = "From: " + data.sender;
-
-    } else if (data.type === "song") {
-      if (typeof data.title !== "string" ||
-          typeof data.message !== "string") {
-        throw new Error("Invalid song");
-      }
-
+      extra.appendChild(flower);
+      const flowerName = document.createElement("h2");
+      flowerName.textContent = data.name;
+      extra.appendChild(flowerName);
+    } else if (prefix === "#song=") {
+      if (typeof data.title !== "string" || typeof data.recipient !== "string") throw new Error("Invalid song");
       title.textContent = "🎵 A Song for You";
-      subtitle.textContent = "Someone chose a song especially for you.";
-      itemTitle.textContent = data.title;
-      message.textContent = data.message;
-      name.textContent = "From: " + data.sender;
-
+      intro.textContent = "Someone picked a song and left a message for you.";
+      message.textContent = data.message || "Press play and enjoy this song. 💗";
+      const song = document.createElement("div");
+      song.className = "shared-message";
+      song.textContent = "🎧 " + data.title;
+      extra.appendChild(song);
       if (data.url) {
         const link = document.createElement("a");
-        const parsed = new URL(data.url);
-
-        if (!["http:", "https:"].includes(parsed.protocol)) {
-          throw new Error("Invalid song link");
-        }
-
-        link.href = parsed.href;
+        link.href = data.url;
         link.target = "_blank";
         link.rel = "noopener noreferrer";
-        link.textContent = "🎧 Listen to this song";
-
-        const wrapper = document.createElement("div");
-        wrapper.className = "meaning-item";
-        wrapper.appendChild(link);
-        songLink.appendChild(wrapper);
+        link.textContent = "Listen to the song ↗";
+        extra.appendChild(link);
       }
-
     } else {
-      throw new Error("Unknown message type");
+      if (typeof data.thought !== "string" || typeof data.name !== "string" || data.thought.length > 1500 || data.name.length > 60) throw new Error("Invalid message");
+      title.textContent = "🌸 A Thought for You";
+      intro.textContent = "Someone has a message they want you to read.";
+      message.textContent = data.thought;
     }
 
-    card.classList.add("active");
+    sender.textContent = data.sender ? "From: " + data.sender : (data.name && prefix === "#shared=" ? "From: " + data.name : "");
+    document.getElementById("sharedCard").classList.add("active");
     window.scrollTo(0, 0);
-
   } catch (error) {
-    alert("This shared message is invalid or damaged.");
+    alert("This shared Petal Notes link is invalid or damaged.");
     goHome();
   }
 }
@@ -1155,10 +1401,235 @@ function returnToPetalNotes() {
   goHome();
 }
 
+/* FLOWER CUSTOMIZATION */
+
+function changeFlower() {
+
+  const select = document.getElementById("flowerSelect");
+
+  const emoji = select.value;
+
+  const name = select.options[select.selectedIndex].text;
+
+  document.getElementById("flowerPreview").textContent = emoji;
+  document.getElementById("flowerName").textContent = name;
+
+  document.getElementById("flowerMessageResult").textContent = "";
+}
+
+function saveFlower() {
+
+  const select = document.getElementById("flowerSelect");
+
+  const data = {
+    name: select.options[select.selectedIndex].text,
+    emoji: select.value,
+    message: document.getElementById("flowerMessage").value.trim()
+  };
+
+  try {
+
+    localStorage.setItem("myPetalFlower", JSON.stringify(data));
+
+    document.getElementById("flowerMessageResult").textContent =
+      "Your " + data.name + " has been saved! " + data.emoji;
+
+  } catch (error) {
+
+    document.getElementById("flowerMessageResult").textContent =
+      "Your browser could not save this flower. Check your browser storage settings.";
+
+  }
+}
+
+
+/* SHAREABLE FLOWER AND SONG LINKS */
+function makeShareUrl(type, data) {
+  return location.href.split("#")[0] + "#" + type + "=" + encodeURIComponent(JSON.stringify(data));
+}
+
+function createFlowerLink() {
+  const select = document.getElementById("flowerSelect");
+  const data = {
+    name: select.options[select.selectedIndex].text,
+    emoji: select.value,
+    message: document.getElementById("flowerMessage").value.trim(),
+    sender: document.getElementById("username")?.value.trim() || ""
+  };
+  const link = makeShareUrl("flower", data);
+  document.getElementById("flowerShareLink").value = link;
+  document.getElementById("flowerShareResult").style.display = "block";
+  document.getElementById("flowerShareStatus").textContent = "Your flower link is ready to share! 🌷";
+}
+
+function createSongLink() {
+  const recipient = document.getElementById("songRecipient").value.trim();
+  const title = document.getElementById("songTitle").value.trim();
+  const url = document.getElementById("songUrl").value.trim();
+  const message = document.getElementById("songMessage").value.trim();
+  if (!recipient || !title) {
+    alert("Please enter who the song is for and the song title. 🎵");
+    return;
+  }
+  if (url && !/^https?:\/\//i.test(url)) {
+    alert("Please enter a valid song URL beginning with https:// or http://");
+    return;
+  }
+  const data = { sender: document.getElementById("songSender").value.trim(), recipient, title, url, message };
+  document.getElementById("songShareLink").value = makeShareUrl("song", data);
+  document.getElementById("songShareResult").style.display = "block";
+  document.getElementById("songShareStatus").textContent = "Your song link is ready to share! 💗";
+}
+
+async function copyShareLink(fieldId, statusId) {
+  const field = document.getElementById(fieldId);
+  const status = document.getElementById(statusId);
+  try {
+    await navigator.clipboard.writeText(field.value);
+    status.textContent = "Link copied! Send it to someone special. 💗";
+  } catch (error) {
+    field.focus(); field.select();
+    status.textContent = document.execCommand("copy") ? "Link copied! 💗" : "Select and copy the link manually.";
+  }
+}
+
+async function shareShareLink(fieldId, statusId, title) {
+  const link = document.getElementById(fieldId).value;
+  if (navigator.share) {
+    try { await navigator.share({ title, text: "Someone has something special for you!", url: link }); }
+    catch (error) { if (error.name !== "AbortError") document.getElementById(statusId).textContent = "Sharing unavailable. Copy the link instead."; }
+  } else {
+    await copyShareLink(fieldId, statusId);
+  }
+}
+
+
+/* SONG SEARCH */
+
+function filterSongs() {
+
+  const query = document
+    .getElementById("songSearch")
+    .value
+    .trim()
+    .toLowerCase();
+
+  const originals = [
+    ...document.querySelectorAll(
+      "#marqueeTrack .song-card:not([aria-hidden='true'])"
+    )
+  ];
+
+  const duplicates = [
+    ...document.querySelectorAll(
+      "#marqueeTrack .song-card[aria-hidden='true']"
+    )
+  ];
+
+  let visible = 0;
+
+  originals.forEach(card => {
+
+    const matches = card.dataset.recipient.includes(query);
+
+    card.style.display = matches ? "flex" : "none";
+
+    if (matches) visible++;
+
+  });
+
+  duplicates.forEach(card => {
+
+    const recipient = card.querySelector(".recipient span")
+      .textContent.toLowerCase();
+
+    card.style.display =
+      (!query || recipient.includes(query)) ? "flex" : "none";
+
+  });
+
+  document.getElementById("noSongs").style.display =
+    visible ? "none" : "block";
+
+  document.getElementById("marqueeTrack").style.animationPlayState =
+    query ? "paused" : "";
+
+}
+
+
+
+/* HOME LOVE LETTERS */
+const homeLettersRow1 = [
+  { to: "keyra", text: "tiap lewat coffee shop itu i wonder if u still remember our promises", title: "Love Letter No. 1", flower: "Lego Tulip", petal: "#f472b6", center: "#facc15", tint: "#ffe4ec" },
+  { to: "dion", text: "kangen when everything was simple and u were just a text away", title: "Love Letter No. 2", flower: "Lego Daisy", petal: "#ffffff", center: "#facc15", tint: "#fef9c3" },
+  { to: "zahra", text: "i hope ur happy... even if seeing ur smile still hurts sometimes", title: "Love Letter No. 3", flower: "Lego Rose", petal: "#ef4444", center: "#991b1b", tint: "#fee2e2" },
+  { to: "louis", text: "i still keep the letter u wrote... some words just hit different now", title: "Love Letter No. 4", flower: "Lego Orchid", petal: "#a78bfa", center: "#fde68a", tint: "#ede9fe" }
+];
+const homeLettersRow2 = [
+  { to: "kania", text: "our late night mcd runs were the best part of my 2023", title: "Love Letter No. 5", flower: "Lego Sunflower", petal: "#fbbf24", center: "#78350f", tint: "#ffedd5" },
+  { to: "ryan", text: "you taught me what love feels like, now i'm just lost", title: "Love Letter No. 6", flower: "Lego Bluebell", petal: "#60a5fa", center: "#fef3c7", tint: "#dbeafe" },
+  { to: "mira", text: "i still say good morning to ur name sometimes, old habits", title: "Love Letter No. 7", flower: "Lego Poppy", petal: "#fb923c", center: "#1f2937", tint: "#ffedd5" },
+  { to: "andre", text: "thank u for staying until the very last page", title: "Love Letter No. 8", flower: "Lego Lily", petal: "#fda4af", center: "#fde047", tint: "#d1fae5" }
+];
+
+function homeLegoFlower(petal, center) {
+  const edge = 'stroke="rgba(0,0,0,.22)" stroke-width=".8"';
+  const stud = (cx, cy, fill) => `
+    <ellipse cx="${cx}" cy="${cy + 1}" rx="2.6" ry="1.4" fill="rgba(0,0,0,.18)"/>
+    <ellipse cx="${cx}" cy="${cy}" rx="2.6" ry="1.4" fill="${fill}" ${edge}/>`;
+  const brick = (x, y, w, h, fill) => `
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.6" fill="${fill}" ${edge}/>
+    <rect x="${x + 1}" y="${y + 1}" width="${w - 2}" height="2" rx="1" fill="rgba(255,255,255,.35)"/>`;
+  return `
+    <svg class="home-letter-flower" viewBox="0 0 46 54" aria-hidden="true">
+      ${brick(19, 40, 8, 7, '#22c55e')}${brick(19, 46, 8, 7, '#16a34a')}
+      ${stud(23, 40, '#4ade80')}
+      ${brick(8, 41, 11, 6, '#4ade80')}${brick(27, 36, 11, 6, '#4ade80')}
+      ${brick(17, 3, 12, 10, petal)}${stud(23, 3, petal)}
+      ${brick(17, 25, 12, 10, petal)}${stud(23, 25, petal)}
+      ${brick(5, 14, 12, 10, petal)}${stud(11, 14, petal)}
+      ${brick(29, 14, 12, 10, petal)}${stud(35, 14, petal)}
+      ${brick(16, 13, 14, 12, center)}
+      <circle cx="23" cy="19" r="3.4" fill="rgba(255,255,255,.4)" ${edge}/>
+    </svg>`;
+}
+
+function buildHomeLetterCards(items) {
+  const tilts = [-2.2, 1.6, -1.1, 2.3];
+  return items.map((item, i) => `
+    <article class="home-letter-card" style="--letter-tint:${item.tint}; --letter-tilt:${tilts[i % tilts.length]}deg;">
+      <div class="home-letter-top">
+        <span class="home-letter-to">✉ To: ${item.to}</span>
+        <p class="home-letter-message">${item.text}</p>
+      </div>
+      <div class="home-letter-footer">
+        <div class="home-letter-info">
+          ${homeLegoFlower(item.petal, item.center)}
+          <div class="home-letter-meta">
+            <div class="home-letter-title">${item.title}</div>
+            <div class="home-letter-flower-name">${item.flower}</div>
+          </div>
+        </div>
+        <div class="home-letter-seal" aria-hidden="true">♥</div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function initializeHomeLetters() {
+  const row1 = document.getElementById("homeLettersRow1");
+  const row2 = document.getElementById("homeLettersRow2");
+  if (!row1 || !row2 || row1.dataset.ready === "true") return;
+  row1.innerHTML = buildHomeLetterCards([...homeLettersRow1, ...homeLettersRow1]);
+  row2.innerHTML = buildHomeLetterCards([...homeLettersRow2, ...homeLettersRow2]);
+  row1.dataset.ready = "true";
+  row2.dataset.ready = "true";
+}
+
 /* INITIALIZE */
 
-window.addEventListener("DOMContentLoaded", loadSharedContent);
-window.addEventListener("hashchange", loadSharedContent);
+window.addEventListener("DOMContentLoaded", () => { initializeHomeLetters(); loadSharedThought(); });
+window.addEventListener("hashchange", loadSharedThought);
 
 </script>
 
