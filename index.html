@@ -461,13 +461,21 @@ textarea {
   -webkit-mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
   mask-image: linear-gradient(to right, transparent, black 6%, black 94%, transparent);
 }
+.home-letters-marquee { --letter-gap: 24px; }
 .home-letter-row { display: flex; width: max-content; }
-.home-letter-track { display: flex; gap: 24px; padding-right: 24px; width: max-content; }
-.home-letter-track.left { animation: petalLettersLeft 55s linear infinite; }
-.home-letter-track.right { animation: petalLettersRight 55s linear infinite; }
-.home-letter-row:hover .home-letter-track { animation-play-state: paused; }
-@keyframes petalLettersLeft { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-@keyframes petalLettersRight { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+.home-letter-track {
+  display: flex;
+  gap: var(--letter-gap);
+  padding-right: var(--letter-gap);
+  width: max-content;
+  will-change: transform;
+  animation-play-state: running !important; /* hovering never pauses the marquee */
+}
+/* Row 1 travels left → right, Row 2 travels right → left */
+.home-letter-track.to-right { animation: petalLettersToRight 110s linear infinite; }
+.home-letter-track.to-left { animation: petalLettersToLeft 110s linear infinite; }
+@keyframes petalLettersToRight { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+@keyframes petalLettersToLeft { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .home-letter-card {
   --letter-tint: #fff;
   position: relative;
@@ -583,13 +591,11 @@ textarea {
 }
 .home-letter-card:hover .home-letter-seal { transform: scale(1.18) rotate(12deg); }
 @media (max-width: 650px) {
-  .home-letter-track { gap: 17px; }
+  .home-letters-marquee { --letter-gap: 17px; }
   .home-letter-card { width: min(310px, 82vw); }
   .home-letters-marquee { gap: 24px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .home-letter-track, .home-letter-flower { animation: none !important; }
-}
+/* Love Letters marquee always moves, even if the device has "reduce motion" on */
 
 /* ABOUT SECTION + FOOTER */
 
@@ -768,8 +774,8 @@ footer {
       <p>Little words, big feelings — let every message bloom. 🌷</p>
     </div>
     <div class="home-letters-marquee">
-      <div class="home-letter-row"><div class="home-letter-track left" id="homeLettersRow1"></div></div>
-      <div class="home-letter-row"><div class="home-letter-track right" id="homeLettersRow2"></div></div>
+      <div class="home-letter-row"><div class="home-letter-track to-right" id="homeLettersRow1"></div></div>
+      <div class="home-letter-row"><div class="home-letter-track to-left" id="homeLettersRow2"></div></div>
     </div>
   </section>
 
@@ -1620,8 +1626,11 @@ function initializeHomeLetters() {
   const row1 = document.getElementById("homeLettersRow1");
   const row2 = document.getElementById("homeLettersRow2");
   if (!row1 || !row2 || row1.dataset.ready === "true") return;
-  row1.innerHTML = buildHomeLetterCards([...homeLettersRow1, ...homeLettersRow1]);
-  row2.innerHTML = buildHomeLetterCards([...homeLettersRow2, ...homeLettersRow2]);
+  // Two identical halves (each 2 repeats of the set) so the -50% loop is seamless
+  // and the row stays full even on very wide screens.
+  const fill = items => buildHomeLetterCards([...items, ...items, ...items, ...items]);
+  row1.innerHTML = fill(homeLettersRow1);
+  row2.innerHTML = fill(homeLettersRow2);
   row1.dataset.ready = "true";
   row2.dataset.ready = "true";
 }
