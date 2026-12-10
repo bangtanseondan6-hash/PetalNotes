@@ -1,4 +1,10 @@
 
+
+
+
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -766,74 +772,10 @@ footer {
     animation: none;
   }
 }
-
-/* SITE-WIDE BACKGROUND MUSIC PLAYER */
-.bg-music-player {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 1000;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  flex-wrap: wrap;
-  max-width: calc(100vw - 36px);
-  padding: 11px 13px;
-  color: #813e55;
-  background: rgba(255,240,245,.97);
-  border: 1px solid #f0cbd7;
-  border-radius: 16px;
-  box-shadow: 0 5px 20px rgba(65,25,42,.25);
-}
-.bg-music-player button,
-.bg-music-player label {
-  border: 0;
-  border-radius: 9px;
-  padding: 9px 12px;
-  background: #c7677f;
-  color: white;
-  font: inherit;
-  font-size: 13px;
-  cursor: pointer;
-}
-.bg-music-player button:hover,
-.bg-music-player label:hover { background: #963e59; }
-.bg-music-player .bg-music-status {
-  font-size: 12px;
-  max-width: 145px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.bg-music-player input[type="file"] { display: none; }
-.bg-music-player input[type="range"] {
-  width: 75px;
-  margin: 0;
-  accent-color: #c7677f;
-}
-@media (max-width: 520px) {
-  .bg-music-player { right: 10px; bottom: 10px; gap: 6px; padding: 9px; }
-  .bg-music-player .bg-music-status { max-width: 95px; }
-}
-
 </style>
 </head>
 
 <body>
-
-<!-- SITE-WIDE BACKGROUND MUSIC: stays active while navigating Petal Notes -->
-<div class="bg-music-player" aria-label="Website background music player">
-  <span aria-hidden="true">🎵</span>
-  <span class="bg-music-status" id="bgMusicStatus">Background music off</span>
-  <button type="button" id="bgMusicToggle" onclick="toggleBackgroundMusic()">▶ Play</button>
-  <label for="bgMusicUpload">＋ Add Music</label>
-  <input type="file" id="bgMusicUpload" accept="audio/*">
-  <input type="range" id="bgMusicVolume" min="0" max="1" step="0.01"
-         value="0.35" aria-label="Background music volume">
-  <source src="music.mp3" type="audio/mpeg">
-</div>
-
-
 
 <!-- NAVIGATION -->
 
@@ -1946,73 +1888,6 @@ function initializeHomeLetters() {
   row2.dataset.ready = "true";
 }
 
-
-/* SITE-WIDE BACKGROUND MUSIC
-   Default file: background-music.mp3 beside index.html.
-   The visitor can also choose an audio file with the Add Music button.
-*/
-const siteBackgroundMusic = document.getElementById("siteBackgroundMusic");
-const bgMusicToggle = document.getElementById("bgMusicToggle");
-const bgMusicStatus = document.getElementById("bgMusicStatus");
-const bgMusicUpload = document.getElementById("bgMusicUpload");
-const bgMusicVolume = document.getElementById("bgMusicVolume");
-let selectedBackgroundObjectUrl = null;
-
-siteBackgroundMusic.volume = Number(bgMusicVolume.value);
-
-function toggleBackgroundMusic() {
-  if (siteBackgroundMusic.paused) {
-    siteBackgroundMusic.play().then(() => {
-      bgMusicToggle.textContent = "⏸ Pause";
-      bgMusicStatus.textContent = "Background music playing";
-    }).catch(() => {
-      bgMusicStatus.textContent = "Choose an audio file or check background-music.mp3";
-    });
-  } else {
-    siteBackgroundMusic.pause();
-    bgMusicToggle.textContent = "▶ Play";
-    bgMusicStatus.textContent = "Background music paused";
-  }
-}
-
-bgMusicVolume.addEventListener("input", () => {
-  siteBackgroundMusic.volume = Number(bgMusicVolume.value);
-});
-
-bgMusicUpload.addEventListener("change", event => {
-  const file = event.target.files && event.target.files[0];
-  if (!file) return;
-  if (!file.type.startsWith("audio/")) {
-    bgMusicStatus.textContent = "Please choose an audio file";
-    return;
-  }
-
-  if (selectedBackgroundObjectUrl) {
-    URL.revokeObjectURL(selectedBackgroundObjectUrl);
-  }
-
-  selectedBackgroundObjectUrl = URL.createObjectURL(file);
-  siteBackgroundMusic.src = selectedBackgroundObjectUrl;
-  siteBackgroundMusic.load();
-  siteBackgroundMusic.play().then(() => {
-    bgMusicToggle.textContent = "⏸ Pause";
-    bgMusicStatus.textContent = file.name;
-  }).catch(() => {
-    bgMusicToggle.textContent = "▶ Play";
-    bgMusicStatus.textContent = "File added — press Play";
-  });
-  event.target.value = "";
-});
-
-siteBackgroundMusic.addEventListener("pause", () => {
-  if (siteBackgroundMusic.ended) return;
-  bgMusicToggle.textContent = "▶ Play";
-});
-siteBackgroundMusic.addEventListener("play", () => {
-  bgMusicToggle.textContent = "⏸ Pause";
-});
-
-
 /* INITIALIZE */
 
 window.addEventListener("DOMContentLoaded", () => { initializeHomeLetters(); renderMusicLibrary(); loadSharedThought(); });
@@ -2022,3 +1897,6 @@ window.addEventListener("hashchange", loadSharedThought);
 
 </body>
 </html>
+
+
+
