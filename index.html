@@ -526,17 +526,11 @@ textarea {
   margin-bottom: 9px;
 }
 .home-letter-message {
-  height: 87px;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  font-family: 'Caveat', cursive;
-  font-size: 23px;
-  line-height: 29px;
-  color: #573040;
-  background-image: repeating-linear-gradient(to bottom, transparent 0 28px, rgba(129,62,85,.12) 28px 29px);
-  overflow-wrap: anywhere;
+    display: -webkit-box;
+    line-clamp: 3; /* Standard property */
+    -webkit-line-clamp: 3; /* Browser compatibility */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 .home-letter-footer {
   display: flex;
@@ -678,6 +672,55 @@ footer {
   .developer-card { max-width: 100%; }
 }
 
+
+/* PETAL NOTES MUSIC LIBRARY */
+.music-library {
+  max-width: 850px;
+  margin: 28px auto;
+  padding: 20px;
+  background: #fff7fa;
+  border: 1px solid #f0cbd7;
+  border-radius: 14px;
+  text-align: left;
+}
+.music-library h3 { text-align: center; margin-bottom: 8px; }
+.music-library-intro { text-align: center; color: #92576b; margin-bottom: 16px; }
+.music-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.music-form-grid input, .music-form-grid textarea {
+  width: 100%;
+  margin: 0;
+}
+.music-form-grid textarea { grid-column: 1 / -1; }
+.music-library-actions { text-align: center; }
+.music-library-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin-top: 20px;
+}
+.music-library-card {
+  background: white;
+  border: 1px solid #f0d6df;
+  border-radius: 12px;
+  padding: 16px;
+  color: #813e55;
+  overflow-wrap: anywhere;
+}
+.music-library-card h4 { margin-bottom: 5px; }
+.music-library-card p { color: #98717e; margin: 5px 0 12px; }
+.music-library-card a { color: #963e59; font-weight: 700; }
+.music-library-card .action-btn { padding: 8px 12px; font-size: 13px; }
+.music-library-empty { text-align: center; color: #92576b; padding: 18px; }
+.music-library-search { display: block; width: 100%; margin: 16px 0 8px; }
+@media (max-width: 600px) {
+  .music-form-grid { grid-template-columns: 1fr; }
+  .music-form-grid textarea { grid-column: auto; }
+}
+
 /* RESPONSIVE */
 
 @media (max-width: 650px) {
@@ -723,10 +766,74 @@ footer {
     animation: none;
   }
 }
+
+/* SITE-WIDE BACKGROUND MUSIC PLAYER */
+.bg-music-player {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+  max-width: calc(100vw - 36px);
+  padding: 11px 13px;
+  color: #813e55;
+  background: rgba(255,240,245,.97);
+  border: 1px solid #f0cbd7;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px rgba(65,25,42,.25);
+}
+.bg-music-player button,
+.bg-music-player label {
+  border: 0;
+  border-radius: 9px;
+  padding: 9px 12px;
+  background: #c7677f;
+  color: white;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.bg-music-player button:hover,
+.bg-music-player label:hover { background: #963e59; }
+.bg-music-player .bg-music-status {
+  font-size: 12px;
+  max-width: 145px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bg-music-player input[type="file"] { display: none; }
+.bg-music-player input[type="range"] {
+  width: 75px;
+  margin: 0;
+  accent-color: #c7677f;
+}
+@media (max-width: 520px) {
+  .bg-music-player { right: 10px; bottom: 10px; gap: 6px; padding: 9px; }
+  .bg-music-player .bg-music-status { max-width: 95px; }
+}
+
 </style>
 </head>
 
 <body>
+
+<!-- SITE-WIDE BACKGROUND MUSIC: stays active while navigating Petal Notes -->
+<div class="bg-music-player" aria-label="Website background music player">
+  <span aria-hidden="true">🎵</span>
+  <span class="bg-music-status" id="bgMusicStatus">Background music off</span>
+  <button type="button" id="bgMusicToggle" onclick="toggleBackgroundMusic()">▶ Play</button>
+  <label for="bgMusicUpload">＋ Add Music</label>
+  <input type="file" id="bgMusicUpload" accept="audio/*">
+  <input type="range" id="bgMusicVolume" min="0" max="1" step="0.01"
+         value="0.35" aria-label="Background music volume">
+  <source src="music.mp3" type="audio/mpeg">
+</div>
+
+
 
 <!-- NAVIGATION -->
 
@@ -884,6 +991,30 @@ footer {
         <button class="action-btn" onclick="shareShareLink('songShareLink','songShareStatus','A Song for You 🎵')">💌 Share Song</button>
         <p id="songShareStatus" aria-live="polite"></p>
       </div>
+    </div>
+
+    <!-- PERSONAL MUSIC LIBRARY: ADD, EDIT, AND DELETE SONGS -->
+    <div class="music-library">
+      <h3>🎧 My Music Library</h3>
+      <p class="music-library-intro">Keep your favorite songs together. Add a song, then edit or remove it whenever you like.</p>
+
+      <form id="musicLibraryForm" onsubmit="saveLibrarySong(event)">
+        <div class="music-form-grid">
+          <input type="text" id="librarySongTitle" maxlength="120" placeholder="Song title *" required>
+          <input type="text" id="librarySongArtist" maxlength="120" placeholder="Artist *" required>
+          <input type="text" id="librarySongRecipient" maxlength="60" placeholder="For someone (optional)">
+          <input type="url" id="librarySongUrl" placeholder="Song URL (Spotify, YouTube, etc.)">
+          <textarea id="librarySongNote" maxlength="300" placeholder="A short note about this song (optional)"></textarea>
+        </div>
+        <div class="music-library-actions">
+          <button class="action-btn" type="submit" id="librarySaveButton">＋ Add Song</button>
+          <button class="action-btn back-btn" type="button" id="libraryCancelButton" onclick="cancelLibraryEdit()" style="display:none;">Cancel Edit</button>
+        </div>
+      </form>
+
+      <input class="music-library-search" type="search" id="librarySongSearch" placeholder="Search your music library..." oninput="renderMusicLibrary()">
+      <p class="small-note" id="musicLibraryStatus" aria-live="polite"></p>
+      <div class="music-library-list" id="musicLibraryList"></div>
     </div>
 
     <div class="song-search">
@@ -1510,6 +1641,186 @@ async function shareShareLink(fieldId, statusId, title) {
 }
 
 
+/* PERSONAL MUSIC LIBRARY */
+const MUSIC_LIBRARY_KEY = "petalNotesMusicLibrary";
+let editingLibrarySongId = null;
+
+function getMusicLibrary() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(MUSIC_LIBRARY_KEY) || "[]");
+    return Array.isArray(saved) ? saved : [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function storeMusicLibrary(songs) {
+  localStorage.setItem(MUSIC_LIBRARY_KEY, JSON.stringify(songs));
+}
+
+function saveLibrarySong(event) {
+  event.preventDefault();
+
+  const title = document.getElementById("librarySongTitle").value.trim();
+  const artist = document.getElementById("librarySongArtist").value.trim();
+  const recipient = document.getElementById("librarySongRecipient").value.trim();
+  const url = document.getElementById("librarySongUrl").value.trim();
+  const note = document.getElementById("librarySongNote").value.trim();
+
+  if (!title || !artist) {
+    document.getElementById("musicLibraryStatus").textContent = "Please enter the song title and artist.";
+    return;
+  }
+
+  if (url) {
+    try {
+      const parsedUrl = new URL(url);
+      if (!["http:", "https:"].includes(parsedUrl.protocol)) throw new Error("Invalid protocol");
+    } catch (error) {
+      document.getElementById("musicLibraryStatus").textContent = "Please enter a valid song link beginning with https:// or http://";
+      return;
+    }
+  }
+
+  const songs = getMusicLibrary();
+  if (editingLibrarySongId) {
+    const index = songs.findIndex(song => song.id === editingLibrarySongId);
+    if (index !== -1) songs[index] = { ...songs[index], title, artist, recipient, url, note };
+    document.getElementById("musicLibraryStatus").textContent = "Your song has been updated. 💗";
+  } else {
+    songs.unshift({
+      id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2),
+      title, artist, recipient, url, note
+    });
+    document.getElementById("musicLibraryStatus").textContent = "Song added to your music library! 🎶";
+  }
+
+  try {
+    storeMusicLibrary(songs);
+    resetMusicLibraryForm();
+    renderMusicLibrary();
+  } catch (error) {
+    document.getElementById("musicLibraryStatus").textContent = "Could not save your songs. Your browser storage may be full or disabled.";
+  }
+}
+
+function renderMusicLibrary() {
+  const container = document.getElementById("musicLibraryList");
+  if (!container) return;
+
+  const query = (document.getElementById("librarySongSearch")?.value || "").trim().toLowerCase();
+  const songs = getMusicLibrary().filter(song =>
+    [song.title, song.artist, song.recipient, song.note].join(" ").toLowerCase().includes(query)
+  );
+
+  container.replaceChildren();
+
+  if (!songs.length) {
+    const empty = document.createElement("p");
+    empty.className = "music-library-empty";
+    empty.textContent = query ? "No songs match your search." : "Your music library is empty. Add your first song above! 🌷";
+    container.appendChild(empty);
+    return;
+  }
+
+  songs.forEach(song => {
+    const card = document.createElement("article");
+    card.className = "music-library-card";
+
+    const heading = document.createElement("h4");
+    heading.textContent = "🎵 " + song.title;
+    card.appendChild(heading);
+
+    const artist = document.createElement("p");
+    artist.textContent = "Artist: " + song.artist;
+    card.appendChild(artist);
+
+    if (song.recipient) {
+      const recipient = document.createElement("p");
+      recipient.textContent = "For: " + song.recipient;
+      card.appendChild(recipient);
+    }
+
+    if (song.note) {
+      const note = document.createElement("p");
+      note.textContent = song.note;
+      card.appendChild(note);
+    }
+
+    if (song.url) {
+      const link = document.createElement("a");
+      link.href = song.url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = "▶ Listen to song";
+      card.appendChild(link);
+    }
+
+    const actions = document.createElement("div");
+    actions.style.marginTop = "12px";
+
+    const editButton = document.createElement("button");
+    editButton.type = "button";
+    editButton.className = "action-btn";
+    editButton.textContent = "✏️ Edit";
+    editButton.addEventListener("click", () => editLibrarySong(song.id));
+    actions.appendChild(editButton);
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "action-btn back-btn";
+    deleteButton.textContent = "🗑 Delete";
+    deleteButton.addEventListener("click", () => deleteLibrarySong(song.id));
+    actions.appendChild(deleteButton);
+
+    card.appendChild(actions);
+    container.appendChild(card);
+  });
+}
+
+function editLibrarySong(id) {
+  const song = getMusicLibrary().find(item => item.id === id);
+  if (!song) return;
+
+  editingLibrarySongId = id;
+  document.getElementById("librarySongTitle").value = song.title || "";
+  document.getElementById("librarySongArtist").value = song.artist || "";
+  document.getElementById("librarySongRecipient").value = song.recipient || "";
+  document.getElementById("librarySongUrl").value = song.url || "";
+  document.getElementById("librarySongNote").value = song.note || "";
+  document.getElementById("librarySaveButton").textContent = "Save Changes";
+  document.getElementById("libraryCancelButton").style.display = "inline-block";
+  document.getElementById("musicLibraryStatus").textContent = "Editing: " + song.title;
+  document.getElementById("musicLibraryForm").scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function deleteLibrarySong(id) {
+  const song = getMusicLibrary().find(item => item.id === id);
+  if (!song || !confirm('Delete "' + song.title + '" from your music library?')) return;
+
+  const songs = getMusicLibrary().filter(item => item.id !== id);
+  try {
+    storeMusicLibrary(songs);
+    if (editingLibrarySongId === id) resetMusicLibraryForm();
+    document.getElementById("musicLibraryStatus").textContent = "Song deleted.";
+    renderMusicLibrary();
+  } catch (error) {
+    document.getElementById("musicLibraryStatus").textContent = "Could not update your music library.";
+  }
+}
+
+function resetMusicLibraryForm() {
+  document.getElementById("musicLibraryForm").reset();
+  editingLibrarySongId = null;
+  document.getElementById("librarySaveButton").textContent = "＋ Add Song";
+  document.getElementById("libraryCancelButton").style.display = "none";
+}
+
+function cancelLibraryEdit() {
+  resetMusicLibraryForm();
+  document.getElementById("musicLibraryStatus").textContent = "Edit cancelled.";
+}
+
 /* SONG SEARCH */
 
 function filterSongs() {
@@ -1635,9 +1946,76 @@ function initializeHomeLetters() {
   row2.dataset.ready = "true";
 }
 
+
+/* SITE-WIDE BACKGROUND MUSIC
+   Default file: background-music.mp3 beside index.html.
+   The visitor can also choose an audio file with the Add Music button.
+*/
+const siteBackgroundMusic = document.getElementById("siteBackgroundMusic");
+const bgMusicToggle = document.getElementById("bgMusicToggle");
+const bgMusicStatus = document.getElementById("bgMusicStatus");
+const bgMusicUpload = document.getElementById("bgMusicUpload");
+const bgMusicVolume = document.getElementById("bgMusicVolume");
+let selectedBackgroundObjectUrl = null;
+
+siteBackgroundMusic.volume = Number(bgMusicVolume.value);
+
+function toggleBackgroundMusic() {
+  if (siteBackgroundMusic.paused) {
+    siteBackgroundMusic.play().then(() => {
+      bgMusicToggle.textContent = "⏸ Pause";
+      bgMusicStatus.textContent = "Background music playing";
+    }).catch(() => {
+      bgMusicStatus.textContent = "Choose an audio file or check background-music.mp3";
+    });
+  } else {
+    siteBackgroundMusic.pause();
+    bgMusicToggle.textContent = "▶ Play";
+    bgMusicStatus.textContent = "Background music paused";
+  }
+}
+
+bgMusicVolume.addEventListener("input", () => {
+  siteBackgroundMusic.volume = Number(bgMusicVolume.value);
+});
+
+bgMusicUpload.addEventListener("change", event => {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  if (!file.type.startsWith("audio/")) {
+    bgMusicStatus.textContent = "Please choose an audio file";
+    return;
+  }
+
+  if (selectedBackgroundObjectUrl) {
+    URL.revokeObjectURL(selectedBackgroundObjectUrl);
+  }
+
+  selectedBackgroundObjectUrl = URL.createObjectURL(file);
+  siteBackgroundMusic.src = selectedBackgroundObjectUrl;
+  siteBackgroundMusic.load();
+  siteBackgroundMusic.play().then(() => {
+    bgMusicToggle.textContent = "⏸ Pause";
+    bgMusicStatus.textContent = file.name;
+  }).catch(() => {
+    bgMusicToggle.textContent = "▶ Play";
+    bgMusicStatus.textContent = "File added — press Play";
+  });
+  event.target.value = "";
+});
+
+siteBackgroundMusic.addEventListener("pause", () => {
+  if (siteBackgroundMusic.ended) return;
+  bgMusicToggle.textContent = "▶ Play";
+});
+siteBackgroundMusic.addEventListener("play", () => {
+  bgMusicToggle.textContent = "⏸ Pause";
+});
+
+
 /* INITIALIZE */
 
-window.addEventListener("DOMContentLoaded", () => { initializeHomeLetters(); loadSharedThought(); });
+window.addEventListener("DOMContentLoaded", () => { initializeHomeLetters(); renderMusicLibrary(); loadSharedThought(); });
 window.addEventListener("hashchange", loadSharedThought);
 
 </script>
